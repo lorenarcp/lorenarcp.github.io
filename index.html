@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-l="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorena Ribeiro</title>
+<meta name="description" content="Lorena Ribeiro — geógrafa, pesquisadora em ecologia da paisagem, escritora e fotógrafa. Geographer, landscape ecology researcher, writer and photographer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet personal page with a contemporary editorial layout
+   IDEA   a photo book's opening spread, then an index of works
+   PICTURE her own fog photograph, full-bleed, with drifting fog and grass
+   COLOUR white / near-black ink, soft grey, one forest green for links
+   TYPE   EB Garamond (italic name, statement, big email) + Mulish text
+   LAYOUT wide 1180px grid; small label column + index rows; floating nav after the photo; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111513);
+--ink:light-dark(#1a1d1b,#e4e8e5);
+--soft:light-dark(#727975,#98a19c);
+--rule:light-dark(#e7eae8,#262c29);
+--hover:light-dark(#f4f6f5,#181d1a);
+--link:light-dark(#21573f,#7fc3a0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Mulish,system-ui,sans-serif;letter-spacing:.01em;overflow-x:clip}
+.serif{font-family:"EB Garamond",Garamond,Georgia,serif;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+html[data-l=pt] .en,html[data-l=en] .pt{display:none}
+p{margin:0 0 .9em}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,18px)}
+
+.hero{position:relative;overflow:hidden;height:min(88svh,calc(100vw / 1.5));min-height:380px;background:#d9d9d7 url(foto-topo.jpg) center 62%/cover no-repeat}
+#air{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero .top{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:clamp(22px,4vw,46px) max(5vw,18px) 0}
+h1{font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(46px,8.5vw,104px);line-height:.95;letter-spacing:-.015em;margin:0;color:#1f2321}
+.hero .lang button{color:#5c625f}
+.hero .lang button[aria-pressed=true]{color:#1f2321}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:20px;transform:translateX(-50%);color:#eef0ec;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.85}
+.scroll-cue span{display:block;width:1px;height:34px;background:linear-gradient(#eef0ec,transparent);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+.lang{display:flex;gap:2px}
+.lang button{font:600 13px Mulish,sans-serif;letter-spacing:.04em;border:0;background:none;color:var(--soft);min-width:44px;min-height:40px;cursor:pointer;border-radius:99px}
+.lang button[aria-pressed=true]{color:var(--ink)}
+
+.bar{position:fixed;z-index:10;top:12px;left:50%;transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:6px 18px;padding:6px 8px 6px 20px;border-radius:99px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rule);box-shadow:0 6px 24px rgba(0,0,0,.06);max-width:calc(100vw - 24px)}
+.bar.on{transform:translate(-50%,0)}
+.bar .nm{font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-size:19px;white-space:nowrap}
+.bar nav{display:flex;gap:16px;font-size:14px}
+.bar nav a{color:var(--soft);padding:8px 0}
+.bar nav a:hover,.bar nav a.cur{color:var(--ink)}
+
+.statement{padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,96px)}
+.statement p{font-family:"EB Garamond",Garamond,Georgia,serif;font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.005em;max-width:22em;margin:0;text-wrap:balance}
+.statement em{color:var(--soft)}
+
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:12px 48px;padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--rule)}
+h2{font:500 14px/1.4 Mulish,sans-serif;letter-spacing:.02em;color:var(--soft);margin:0;padding-top:6px}
+.lead{font-size:17.5px;max-width:40em}
+.lead:last-child{margin-bottom:0}
+.more{display:inline-flex;align-items:center;gap:8px;color:var(--link);font-weight:500;margin-top:8px}
+.more::after{content:"↗";transition:transform .25s}
+.more:hover::after{transform:translate(2px,-2px)}
+
+.idx{list-style:none;margin:0;padding:0}
+.idx-h{font-size:13px;color:var(--soft);margin:30px 0 8px}
+.idx-h:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 24px;padding:16px 12px;margin-inline:-12px;border-top:1px solid var(--rule);border-radius:8px;transition:background .2s}
+.idx li:last-child .row{border-bottom:1px solid var(--rule)}
+a.row:hover{background:var(--hover)}
+.row .t{font-family:"EB Garamond",Garamond,Georgia,serif;font-size:clamp(21px,2.2vw,25px);line-height:1.2}
+.row .w{grid-column:1;font-size:14.5px;color:var(--soft)}
+.row .y{grid-column:2;grid-row:1;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+a.row .t::after{content:" ↗";font-family:Mulish,sans-serif;font-size:15px;color:var(--soft);display:inline-block;transition:transform .25s,color .25s}
+a.row:hover .t::after{transform:translate(3px,-3px);color:var(--link)}
+.note{font-size:15px;color:var(--soft);margin-top:20px;max-width:40em}
+
+.contact{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px);border-top:1px solid var(--rule)}
+.contact h2{padding:0;margin-bottom:18px}
+.mail{font-family:"EB Garamond",Garamond,Georgia,serif;font-size:clamp(30px,6vw,72px);line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere;display:inline-block;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.mail:hover{background-size:100% 1px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{font:500 14px Mulish,sans-serif;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:none;color:var(--ink);border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.pill:hover{border-color:var(--ink)}
+footer{font-size:13px;color:var(--soft);padding-bottom:40px}
+
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}h2{padding-top:0;margin-bottom:6px}.bar nav{display:none}.bar{padding-left:18px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row .y{grid-column:1;grid-row:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue span{animation:none}.bar{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <a class="nm" href="#top" tabindex="-1">Lorena Ribeiro</a>
+  <nav>
+    <a href="#pesquisa" tabindex="-1"><span class="pt">Pesquisa</span><span class="en">Research</span></a>
+    <a href="#escrita" tabindex="-1"><span class="pt">Escrita</span><span class="en">Writing</span></a>
+    <a href="#fotografia" tabindex="-1"><span class="pt">Fotografia</span><span class="en">Photography</span></a>
+    <a href="#contato" tabindex="-1"><span class="pt">Contato</span><span class="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set="pt" aria-pressed="true" tabindex="-1">PT</button>
+    <button type="button" data-set="en" aria-pressed="false" tabindex="-1">EN</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <canvas id="air" aria-hidden="true"></canvas>
+  <div class="top">
+    <h1>Lorena Ribeiro</h1>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-pt" data-set="pt" aria-pressed="true">PT</button>
+      <button type="button" id="btn-en" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</header>
+
+<main class="wrap">
+  <div class="statement">
+    <p class="pt">Geógrafa em formação e mestranda em Conservação e Sustentabilidade na UFSCar. Pesquiso conectividade em paisagens fragmentadas. <em>Também escrevo e fotografo.</em></p>
+    <p class="en">Geographer in training and master's student in Conservation and Sustainability at UFSCar, Brazil. I research connectivity in fragmented landscapes. <em>I also write and take photographs.</em></p>
+  </div>
+
+  <section id="pesquisa">
+    <h2><span class="pt">Pesquisa</span><span class="en">Research</span></h2>
+    <div>
+      <p class="lead pt">Minha dissertação investiga como fragmentos de vegetação nativa, inclusive os que surgem e desaparecem, contribuem para a conectividade da paisagem ao longo do tempo na bacia do Alto Paranapanema (SP). Orientação de Alexandre Camargo Martensen, no PPGCS/UFSCar.</p>
+      <p class="lead en">My dissertation looks at how patches of native vegetation, including those that appear and disappear, contribute to landscape connectivity over time in the Upper Paranapanema basin, São Paulo. Advised by Alexandre Camargo Martensen, PPGCS/UFSCar.</p>
+      <p class="lead pt">Desde 2024 também atuo em pesquisa e desenvolvimento de projetos de conservação e restauração da biodiversidade.</p>
+      <p class="lead en">Since 2024 I have also worked on research and development for biodiversity conservation and restoration projects.</p>
+      <a class="more" href="http://lattes.cnpq.br/4841326683023745" target="_blank" rel="noopener"><span class="pt">Currículo Lattes</span><span class="en">Lattes CV</span></a>
+    </div>
+  </section>
+
+  <section id="escrita">
+    <h2><span class="pt">Escrita</span><span class="en">Writing</span></h2>
+    <div>
+      <p class="idx-h"><span class="pt">Contos</span><span class="en">Short stories, in Portuguese</span></p>
+      <ul class="idx">
+        <li><a class="row" href="https://revistaalcateia.wixsite.com/alcateia/post/revistaalcateia-9" target="_blank" rel="noopener"><span class="t">O vazio do céu</span><span class="y">2022</span><span class="w">Revista Alcateia</span></a></li>
+        <li><a class="row" href="https://mailchi.mp/bda7fe24fcf7/o-vento-la-fora" target="_blank" rel="noopener"><span class="t">O vento lá fora</span><span class="y">2022</span><span class="w">Pulpa, Editora Escambau</span></a></li>
+        <li><a class="row" href="https://www.amazon.com.br/dp/B0B135379K" target="_blank" rel="noopener"><span class="t">Lourdes</span><span class="y">2019</span><span class="w"><i>Realidades Voláteis &amp; Vertigens Radicais</i>, Alink Editora</span></a></li>
+      </ul>
+      <p class="idx-h"><span class="pt">Poesia</span><span class="en">Poetry</span></p>
+      <ul class="idx">
+        <li><div class="row"><span class="t"><span class="pt">Cinco poemas</span><span class="en">Five poems</span></span><span class="y">2017</span><span class="w"><i>trinta e dois quilos [uma antologia brasil-irlanda]</i>, Editora Urutau</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="fotografia">
+    <h2><span class="pt">Fotografia</span><span class="en">Photography</span></h2>
+    <div>
+      <ul class="idx">
+        <li><a class="row" href="https://loja.espacosemnome.com.br/collections/lorena-ribeiro" target="_blank" rel="noopener"><span class="t">Sonhos de Capim</span><span class="y">2024</span><span class="w"><span class="pt">Coleção, galeria Espaço Sem Nome</span><span class="en">Collection, Espaço Sem Nome gallery</span></span></a></li>
+        <li><div class="row"><span class="t">Burren <span class="pt">e</span><span class="en">and</span> Coolorta</span><span class="y">2015</span><span class="w"><span class="pt">Séries feitas na Irlanda</span><span class="en">Series made in Ireland</span></span></div></li>
+      </ul>
+      <p class="note pt">Trabalhos expostos na National Gallery of Ireland e no Burren College of Art. Selecionada para a imersão artística LABVERDE, na Amazônia.</p>
+      <p class="note en">Work shown at the National Gallery of Ireland and Burren College of Art. Selected for the LABVERDE artistic immersion in the Amazon.</p>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2><span class="pt">Antes</span><span class="en">Before</span></h2>
+    <div>
+      <p class="lead pt">Nasci em São Paulo, em 1988. Trabalhei 15 anos no audiovisual, em pós-produção e roteiro, com créditos em projetos para Netflix, Amazon Studios e Warner Bros Brasil. Fui finalista do PRODU Awards 2023 como corroteirista, e meus curtas passaram pelo Triunfo Film Festival e pelo F_Festival, em Dublin.</p>
+      <p class="lead en">I was born in São Paulo in 1988. I spent 15 years in film and television, in post-production and screenwriting, with credits on projects for Netflix, Amazon Studios and Warner Bros Brasil. I was a finalist at the 2023 PRODU Awards as co-writer, and my short films screened at the Triunfo Film Festival and F_Festival in Dublin.</p>
+    </div>
+  </section>
+
+  <div class="contact" id="contato">
+    <h2><span class="pt">Contato</span><span class="en">Contact</span></h2>
+    <a class="mail" href="mailto:lorenarcp@gmail.com">lorenarcp@gmail.com</a>
+    <div class="actions">
+      <button class="pill" type="button" id="copy"><span class="pt">Copiar e-mail</span><span class="en">Copy email</span></button>
+      <a class="pill" href="http://lattes.cnpq.br/4841326683023745" target="_blank" rel="noopener">Lattes ↗</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Lorena Ribeiro</footer>
+</main>
+
+<script>
+{
+  const root = document.documentElement;
+  const setLang = l => {
+    root.dataset.l = l;
+    root.lang = l === 'en' ? 'en' : 'pt-BR';
+    for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.set === l));
+    try { localStorage.setItem('lr-lang', l); } catch (e) {}
+  };
+  let start = 'pt';
+  try { start = localStorage.getItem('lr-lang') || ((navigator.language || '').startsWith('pt') ? 'pt' : 'en'); } catch (e) {}
+  setLang(start);
+  for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.set));
+
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    const pt = copy.querySelector('.pt'), en = copy.querySelector('.en');
+    try { await navigator.clipboard.writeText('lorenarcp@gmail.com'); pt.textContent = 'Copiado'; en.textContent = 'Copied'; }
+    catch (e) { pt.textContent = 'Selecione o texto'; en.textContent = 'Select the text'; }
+    setTimeout(() => { pt.textContent = 'Copiar e-mail'; en.textContent = 'Copy email'; }, 2200);
+  });
+
+  // drifting fog puffs and grass blades on one canvas; only the grass moves aside for the pointer
+  const cv = document.getElementById('air');
+  const ctx = cv.getContext('2d');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, puffs = [], blades = [], px = -9999, py = -9999, running = false, visible = true, last = 0;
+  let sd = 11;
+  const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const build = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sd = 11; puffs = []; blades = [];
+    const np = Math.max(8, Math.round(W / 70));
+    for (let i = 0; i < np; i++) {
+      const r = Math.max(90, H * (0.16 + rnd() * 0.18));
+      puffs.push({ x: rnd() * (W + 2 * r) - r, y: H * (0.42 + rnd() * 0.36), r, v: (rnd() < .5 ? -1 : 1) * (4 + rnd() * 8), a: .2 + rnd() * .22, ox: 0, oy: 0, f: 0 });
+    }
+    const nb = Math.round(W / 13);
+    const gh = H * 0.26;
+    for (let i = 0; i < nb; i++) {
+      const tall = rnd();
+      blades.push({ x: (i + rnd()) / nb * W, h: gh * (0.25 + tall * tall * 0.75), lean: (rnd() - .5) * .4, ph: rnd() * 6.28, sp: .4 + rnd() * .5, w: .5 + rnd() * .6, a: .12 + rnd() * .2, push: 0 });
+    }
+  };
+  const frame = t => {
+    const dt = last ? Math.min((t - last) / 1000, .05) : 0;
+    last = t;
+    const s = t / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of puffs) {
+      if (running) {
+        p.x += p.v * dt;
+        if (p.x > W + p.r) p.x = -p.r;
+        if (p.x < -p.r) p.x = W + p.r;
+      }
+      const cx = p.x, cy = p.y;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, p.r);
+      const a = p.a;
+      g.addColorStop(0, 'rgba(248,248,246,' + a.toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(248,248,246,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, p.r * 1.6, p.r, 0, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.lineCap = 'round';
+    for (const b of blades) {
+      const dx = b.x - px, dy = (H - b.h * .6) - py;
+      const d = Math.hypot(dx, dy);
+      const target = d < 70 ? Math.sign(dx || 1) * (1 - d / 70) * .7 : 0;
+      b.push += (target - b.push) * .08;
+      const ang = b.lean + Math.sin(s * b.sp + b.ph + b.x / 180) * .05 + b.push;
+      ctx.beginPath();
+      ctx.moveTo(b.x, H + 2);
+      ctx.quadraticCurveTo(b.x + Math.sin(ang * .45) * b.h * .55, H - b.h * .55, b.x + Math.sin(ang) * b.h, H - Math.cos(ang) * b.h);
+      ctx.strokeStyle = 'rgba(236,237,232,' + b.a + ')';
+      ctx.lineWidth = b.w;
+      ctx.stroke();
+    }
+    if (running) requestAnimationFrame(frame);
+  };
+  const go = () => {
+    const want = visible && !still.matches;
+    if (want && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+    if (!want) { running = false; requestAnimationFrame(frame); }
+  };
+  const roA = new ResizeObserver(() => { build(); if (!running) requestAnimationFrame(frame); });
+  roA.observe(cv);
+  const ioA = new IntersectionObserver(es => { visible = es[0].isIntersecting; go(); });
+  ioA.observe(cv);
+  const hero = document.querySelector('.hero');
+  const move = e => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };
+  hero.addEventListener('pointermove', move);
+  hero.addEventListener('pointerdown', move);
+  hero.addEventListener('pointerleave', () => { px = py = -9999; });
+  still.addEventListener('change', go);
+  go();
+
+  // floating bar appears once the photo has scrolled away
+  const bar = document.getElementById('bar');
+  const ioBar = new IntersectionObserver(es => {
+    const on = !es[0].isIntersecting;
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', String(!on));
+    for (const el of bar.querySelectorAll('a,button')) el.tabIndex = on ? 0 : -1;
+  }, { threshold: 0, rootMargin: '-120px 0px 0px 0px' });
+  ioBar.observe(document.querySelector('.hero'));
+}
+</script>
+</body>
+</html>
